@@ -20,7 +20,6 @@ load("//build/_rules/ocaml_ns:impl_ns_module.bzl",
 def _ns_config_out_transition_impl(settings, attr):
     return {
         "@rules_ocaml//toolchain": "ocamlopt",
-        "//command_line_option:host_platform": "@rules_ocaml//platform:ocamlopt.opt",
         "//command_line_option:platforms": "@rules_ocaml//platform:ocamlopt.opt",
         "@rules_ocaml//cfg/library/linkage:linkage": "static",
         "@rules_ocaml//cfg/library/linkage:level": 0,
@@ -31,7 +30,6 @@ _ns_config_out_transition = transition(
     inputs = [ ],
     outputs = [
         "@rules_ocaml//toolchain",
-        "//command_line_option:host_platform",
         "//command_line_option:platforms",
         "@rules_ocaml//cfg/library/linkage:linkage",
         "@rules_ocaml//cfg/library/linkage:level"

@@ -20,11 +20,9 @@ load("//lib:colors.bzl", "CCRED", "CCMAGBG", "CCRESET")
 
 ###############################
 def _rt_in_transition_impl(settings, attr):
-    host = "@rules_ocaml//platform:ocamlc.opt"
     tgt  = "@rules_ocaml//platform:vm>any"
     return {
         "@rules_ocaml//toolchain": "ocamlc.opt",
-        "//command_line_option:host_platform": host,
         "//command_line_option:platforms": tgt
     }
 
@@ -33,8 +31,7 @@ _rt_in_transition = transition(
     inputs = [],
     # "//command_line_option:host_platform",
     #           "//command_line_option:platforms"],
-    outputs = ["//command_line_option:host_platform",
-               "//command_line_option:platforms",
+    outputs = ["//command_line_option:platforms",
                "@rules_ocaml//toolchain"]
 )
 

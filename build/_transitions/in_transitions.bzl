@@ -102,7 +102,6 @@ def executable_in_transition_impl(transition, settings, attr):
     # why nop?
     configs = {
         "@rules_ocaml//toolchain" : tc, # "nop", # "ocamlopt",
-        "//command_line_option:host_platform": host,
         "//command_line_option:platforms": tgt
     }
     # print("CONFIGS: %s" % configs)
@@ -345,8 +344,6 @@ def _nslib_in_transition_impl(settings, attr):
         return {
             "@rules_ocaml//cfg/ns:prefixes"   : prefixes,
             "@rules_ocaml//cfg/ns:submodules" : submodules,
-            "//command_line_option:host_platform": settings[
-                "//command_line_option:host_platform"],
             "//command_line_option:platforms": settings[
                 "//command_line_option:platforms"]
         }
@@ -355,7 +352,6 @@ def _nslib_in_transition_impl(settings, attr):
         return {
             "@rules_ocaml//cfg/ns:prefixes"   : prefixes,
             "@rules_ocaml//cfg/ns:submodules" : submodules,
-            "//command_line_option:host_platform": host,
             "//command_line_option:platforms": tgt
         }
 
@@ -382,7 +378,6 @@ nslib_in_transition = transition(
         "@rules_ocaml//cfg/ns:prefixes",
         "@rules_ocaml//cfg/ns:submodules",
         # "@rules_ocaml//toolchain",
-        "//command_line_option:host_platform",
         "//command_line_option:platforms",
     ]
 )
@@ -534,8 +529,6 @@ def _module_in_transition_impl(settings, attr):
         return {
             "@rules_ocaml//cfg/ns:prefixes"   : prefixes,
             "@rules_ocaml//cfg/ns:submodules" : submodules,
-            "//command_line_option:host_platform": settings[
-                "//command_line_option:host_platform"],
             "//command_line_option:platforms": settings[
                 "//command_line_option:platforms"]
         }
@@ -544,7 +537,6 @@ def _module_in_transition_impl(settings, attr):
         return {
             "@rules_ocaml//cfg/ns:prefixes"   : prefixes,
             "@rules_ocaml//cfg/ns:submodules" : submodules,
-            "//command_line_option:host_platform": host,
             "//command_line_option:platforms": tgt
         }
 
@@ -561,7 +553,6 @@ module_in_transition = transition(
     outputs = [
         "@rules_ocaml//cfg/ns:prefixes",
         "@rules_ocaml//cfg/ns:submodules",
-        "//command_line_option:host_platform",
         "//command_line_option:platforms"
     ]
 )
@@ -706,7 +697,6 @@ def _sig_in_transition_impl(settings, attr):
         "@rules_ocaml//cfg/library/linkage:linkage" : linkage,
         "@rules_ocaml//cfg/library/linkage:level" : linklevel,
         "@rules_ocaml//toolchain": tc,
-        "//command_line_option:host_platform": host,
         "//command_line_option:platforms": tgt
     }
 
@@ -728,7 +718,6 @@ sig_in_transition = transition(
         "@rules_ocaml//cfg/library/linkage:linkage",
         "@rules_ocaml//cfg/library/linkage:level",
         "@rules_ocaml//toolchain",
-        "//command_line_option:host_platform",
         "//command_line_option:platforms"
     ]
 )
@@ -750,7 +739,6 @@ def _toolchain_in_transition_impl(settings, attr):
     else:
         # print("%s %s TC TRANSITION" % (attr._rule, attr.name))
         return {
-            "//command_line_option:host_platform": host,
             "//command_line_option:platforms": tgt
     }
 
@@ -762,7 +750,6 @@ toolchain_in_transition = transition(
         "//command_line_option:host_platform",
         "//command_line_option:platforms"],
     outputs = [
-        "//command_line_option:host_platform",
         "//command_line_option:platforms"
     ]
 )
@@ -788,7 +775,6 @@ test_in_transition = transition(
         "//command_line_option:host_platform",
         "//command_line_option:platforms"],
     outputs = [
-        "//command_line_option:host_platform",
         "//command_line_option:platforms",
         "//command_line_option:compilation_mode"
     ]
